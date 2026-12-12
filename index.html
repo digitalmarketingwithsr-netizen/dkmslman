@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salman Memon - Premium Market Learning Community</title>
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1541034071201258');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1541034071201258&ev=PageView&noscript=1" />
+  </noscript>
+  <!-- End Meta Pixel Code -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #040507;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+        linear-gradient(180deg, #090b10 0%, #030405 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Luxury Grid Overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 80%);
+      -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 80%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(165deg, rgba(20, 22, 28, 0.92) 0%, rgba(10, 11, 14, 0.97) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 30px;
+      padding: 40px 26px 30px;
+      text-align: center;
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.9),
+        0 0 40px rgba(212, 175, 55, 0.08),
+        inset 0 1px 0 rgba(255, 235, 175, 0.25);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+    }
+
+    /* Top Gold Accent Bar */
+    .card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 45%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #f5d061, #d4af37, transparent);
+      border-radius: 0 0 4px 4px;
+    }
+
+    /* Keyframes */
+    @keyframes royalGlow {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 25px rgba(212, 175, 55, 0.35), 0 0 55px rgba(212, 175, 55, 0.12);
+      }
+      50% {
+        transform: scale(1.035);
+        box-shadow: 0 0 38px rgba(245, 208, 97, 0.65), 0 0 75px rgba(212, 175, 55, 0.28);
+      }
+    }
+
+    @keyframes goldSweep {
+      0% {
+        left: -100%;
+      }
+      35%, 100% {
+        left: 130%;
+      }
+    }
+
+    @keyframes btnBreathe {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 10px 28px rgba(212, 175, 55, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+      }
+      50% {
+        transform: scale(1.025);
+        box-shadow: 0 14px 36px rgba(245, 208, 97, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.75);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .avatar-wrap,
+      .cta-btn,
+      .cta-btn::before {
+        animation: none;
+      }
+    }
+
+    /* Profile Avatar */
+    .avatar-wrap {
+      position: relative;
+      width: 144px;
+      height: 144px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      padding: 4px;
+      background: conic-gradient(from 45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+      animation: royalGlow 3s ease-in-out infinite;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      padding: 3px;
+      background: #0a0b0e;
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background-color: #14161c;
+    }
+
+    /* Exclusive Crown Tag */
+    .vip-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #f3d06b;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    /* Title & Verified Badge */
+    .brand-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Cinzel', serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      background: linear-gradient(180deg, #fff5d6 0%, #f0c75e 55%, #c5962c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 12px rgba(212, 175, 55, 0.25));
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .verified-badge {
+      width: 21px;
+      height: 21px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 8px rgba(245, 208, 97, 0.5));
+    }
+
+    /* Subtitle */
+    .subtitle {
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: #b4bcc8;
+      margin-bottom: 26px;
+      letter-spacing: 0.2px;
+    }
+
+    .subtitle strong {
+      color: #f3f4f6;
+      font-weight: 600;
+    }
+
+    /* Ultra Premium Gold CTA Button */
+    .cta-btn {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f6d365 0%, #d4af37 50%, #b58922 100%);
+      color: #090a0d;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-decoration: none;
+      margin-bottom: 18px;
+      animation: btnBreathe 2.6s ease-in-out infinite;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    /* Light Sweep Effect on CTA */
+    .cta-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.55),
+        transparent
+      );
+      transform: skewX(-25deg);
+      animation: goldSweep 3.5s infinite;
+    }
+
+    .cta-btn:hover {
+      animation-play-state: paused;
+      transform: translateY(-2px) scale(1.02);
+      filter: brightness(1.07);
+    }
+
+    .cta-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Trust Pill */
+    .trust-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.04), rgba(212, 175, 55, 0.11), rgba(212, 175, 55, 0.04));
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      color: #f3e5ab;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      margin-bottom: 24px;
+    }
+
+    /* Feature List Cards */
+    .features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 26px;
+      text-align: left;
+    }
+
+    .features li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 14px;
+      font-weight: 500;
+      color: #e5e7eb;
+    }
+
+    .feature-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.25), transparent);
+      margin-bottom: 16px;
+    }
+
+    /* Disclaimer Footer */
+    .disclaimer {
+      font-size: 11px;
+      color: #6b7280;
+      line-height: 1.5;
+      letter-spacing: 0.15px;
+    }
+
+    .agency-credit {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #525866;
+    }
+
+    .agency-credit a {
+      color: #b5943b;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .agency-credit a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card">
+    <!-- Profile Photo -->
+    <div class="avatar-wrap">
+      <div class="avatar-inner">
+        <img
+          id="profileImage"
+          src="https://sragancy.site/wp-content/uploads/2026/12/WhatsApp-Image-2026-10-19-at-4.52.35-PM.jpeg"
+          alt="Salman Memon"
+        />
+      </div>
+    </div>
+
+    <!-- Exclusive Badge -->
+    <div class="vip-tag">
+      <span>?</span>
+      <span>Official Learning Hub</span>
+    </div>
+
+    <!-- Heading + Gold Verified Badge -->
+    <h1 class="brand-title">
+      <span>Salman Memon</span>
+      <span class="verified-badge" aria-label="Verified">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none">
+          <path d="M12 2L14.8 4.1L18.3 3.9L19.6 7.2L22.5 9.2L21.6 12.6L22.5 16L19.6 18L18.3 21.3L14.8 21.1L12 23.2L9.2 21.1L5.7 21.3L4.4 18L1.5 16L2.4 12.6L1.5 9.2L4.4 7.2L5.7 3.9L9.2 4.1L12 2Z" fill="#E5B94C"/>
+          <path d="M8.8 12.3L10.9 14.4L15.4 9.9" stroke="#090A0D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </h1>
+
+    <!-- Subtitle -->
+    <p class="subtitle">
+      <strong>Stock Market &amp; Price Action</strong><br />
+      Educational Community
+    </p>
+
+    <!-- Main CTA Button -->
+    <a
+      id="telegramCta"
+      class="cta-btn"
+      href="https://t.me/+Y7uIJyrT_J80NjE1"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+      </svg>
+      <span>Join Free Telegram Channel</span>
+    </a>
+
+    <!-- Trust Badge -->
+    <div class="trust-pill">
+      <span>??</span>
+      <span>India's Trusted Market Learning Group</span>
+    </div>
+
+    <!-- Highlights -->
+    <ul class="features">
+      <li>
+        <span class="feature-icon">??</span>
+        <span>Live Chart &amp; Market Analysis Sessions</span>
+      </li>
+      <li>
+        <span class="feature-icon">??</span>
+        <span>Stocks &middot; Indices &middot; Risk Management</span>
+      </li>
+      <li>
+        <span class="feature-icon">?</span>
+        <span>Free Access for Dedicated Learners</span>
+      </li>
+    </ul>
+
+    <div class="divider"></div>
+
+    <!-- Disclaimer -->
+    <p class="disclaimer">
+      Educational purpose only. We are not SEBI registered. No investment or trading advice.
+    </p>
+    <p class="agency-credit">
+      Managed by <a href="https://t.me/+G2yH9PFXXfw1YWQ9" target="_blank" rel="noopener noreferrer">SR Agency</a>
+    </p>
+  </main>
+
+  <script>
+    // Human-verified CTA click handler for Meta Pixel & Redirect
+    const ctaBtn = document.getElementById('telegramCta');
+    let hasInteracted = false;
+
+    ['mousemove', 'touchstart', 'scroll', 'keydown'].forEach(evt => {
+      window.addEventListener(evt, () => { hasInteracted = true; }, { once: true, passive: true });
+    });
+
+    ctaBtn.addEventListener('click', function (e) {
+      if (!e.isTrusted && !hasInteracted) {
+        e.preventDefault();
+        return;
+      }
+      if (typeof fbq === 'function') {
+        fbq('track', 'Lead');
+      }
+    });
+  </script>
+
+</body>
+</html>
